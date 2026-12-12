@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f0e8">
+<title>Nobody Knows — say it, share it, hear someone back</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+:root{--paper:#f5f0e8;--ink:#25221f;--muted:#827a70;--line:#ded6ca;--wine:#763d48;--card:#fbf8f2;--sage:#657565}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif}
+.grain{position:fixed;inset:0;pointer-events:none;opacity:.12;z-index:5;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E")}
+header{max-width:1120px;margin:auto;padding:25px 32px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
+.brand{font:500 22px 'Playfair Display',serif}.brand span{color:var(--wine)}.nav,.eyebrow,.meta,.small,.primary,.secondary,.tab{font:10px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:1.2px}.nav{color:var(--muted)}
+main{max-width:1120px;margin:auto;padding:64px 32px 85px}.hero{text-align:center;max-width:760px;margin:0 auto 54px}.eyebrow{color:var(--wine);letter-spacing:2px}
+h1{font:500 clamp(54px,8vw,92px)/.98 'Playfair Display',serif;letter-spacing:-3px;margin:20px 0}h1 em{color:var(--wine);font-weight:500}
+.intro{font-size:14px;line-height:1.8;color:var(--muted);max-width:490px;margin:auto}
+.actions{display:flex;justify-content:center;gap:10px;margin-top:27px;flex-wrap:wrap}
+button{cursor:pointer;font:inherit}.primary{background:var(--ink);color:white;border:1px solid var(--ink);padding:14px 20px;transition:.2s}.primary:hover{background:var(--wine);border-color:var(--wine);transform:translateY(-2px)}
+.secondary{background:transparent;color:var(--ink);border:1px solid var(--line);padding:14px 20px}.secondary:hover{border-color:var(--ink)}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 auto 55px;max-width:850px}.how div{border-top:1px solid var(--line);padding:13px 10px;text-align:center}.how b{display:block;font:500 16px 'Playfair Display',serif;margin-bottom:5px}.how span{font-size:11px;color:var(--muted)}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:20px}.section-head h2{font:500 34px 'Playfair Display',serif;margin:0}.sub{font-size:12px;color:var(--muted);margin-top:5px}
+.controls{display:flex;gap:8px;align-items:center}.controls input,.controls select{background:transparent;border:1px solid var(--line);padding:10px;color:var(--ink);font:10px 'DM Mono',monospace;max-width:180px}
+.tabs{display:flex;gap:7px;margin:0 0 18px}.tab{border:1px solid var(--line);padding:9px 13px;background:transparent;color:var(--muted)}.tab.active{background:var(--ink);color:white;border-color:var(--ink)}
+.wall{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.post{background:var(--card);border:1px solid var(--line);padding:21px;min-height:250px;display:flex;flex-direction:column;justify-content:space-between;animation:rise .35s both}.post:hover{transform:translateY(-2px);transition:.2s}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.posttop{display:flex;justify-content:space-between;color:var(--muted);font:9px 'DM Mono',monospace;letter-spacing:1px}.posttext{font:500 20px/1.45 'Playfair Display',serif;margin:23px 0;overflow-wrap:anywhere}
+.song{display:flex;gap:11px;align-items:center;padding:11px;background:#f1ebe1;border:1px solid var(--line);margin:-7px 0 17px}.disc{width:34px;height:34px;border-radius:50%;background:var(--wine);color:#fff;display:grid;place-items:center;font-size:15px;flex:none}.song b{display:block;font-size:11px}.song small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.song a{margin-left:auto;color:var(--wine);font:9px 'DM Mono',monospace;text-decoration:none;white-space:nowrap}
+.postfoot{border-top:1px solid var(--line);padding-top:12px;display:flex;justify-content:space-between;align-items:center;gap:8px}.reactions{display:flex;gap:5px}.react,.replybtn{border:1px solid var(--line);background:transparent;padding:6px 8px;color:var(--muted);font-size:11px}.react:hover,.replybtn:hover{border-color:var(--wine);color:var(--wine)}.replybtn{font:9px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.7px}
+.replies{border-top:1px dashed var(--line);margin-top:13px;padding-top:10px}.reply{font-size:11px;line-height:1.5;margin:8px 0;color:#625b53}.reply strong{font:9px 'DM Mono',monospace;color:var(--wine);display:block;margin-bottom:2px}
+.empty{grid-column:1/-1;text-align:center;padding:50px 20px;border:1px dashed var(--line);color:var(--muted);font:15px 'Playfair Display',serif}
+.note{max-width:760px;margin:50px auto 0;border-block:1px solid var(--line);padding:17px;text-align:center;font-size:11px;color:var(--muted);line-height:1.7}
+footer{text-align:center;border-top:1px solid var(--line);padding:24px;color:var(--muted);font:9px 'DM Mono',monospace;letter-spacing:1px}
+dialog{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0;width:min(520px,calc(100% - 25px));max-height:90vh;overflow:auto;box-shadow:0 25px 90px #17120d30}dialog::backdrop{background:#211c18a6;backdrop-filter:blur(3px)}
+.modal{padding:27px}.modalhead{display:flex;justify-content:space-between;align-items:center}.close{border:0;background:none;color:var(--muted);font-size:24px}.modal h3{font:500 32px 'Playfair Display',serif;margin:12px 0 5px}.modal p{font-size:11px;line-height:1.7;color:var(--muted)}
+textarea,.field{width:100%;background:#f7f2e9;border:1px solid var(--line);padding:13px;color:var(--ink);font:14px 'DM Sans',sans-serif;outline:none;margin-top:9px}textarea{min-height:125px;resize:vertical;font:17px/1.5 'Playfair Display',serif}textarea:focus,.field:focus{border-color:var(--wine)}
+label{display:block;margin-top:17px;font:10px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}.hint{font-size:10px!important;margin:6px 0 0!important}.checkrow{display:flex;align-items:flex-start;gap:9px;margin:17px 0;font-size:11px;color:var(--muted);line-height:1.5}.checkrow input{margin-top:2px;accent-color:var(--wine)}.counter{display:flex;justify-content:space-between;color:var(--muted);font:9px 'DM Mono',monospace;margin-top:7px}.modal .primary{width:100%;margin-top:12px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:12px 17px;font:10px 'DM Mono',monospace;opacity:0;pointer-events:none;transition:.2s;z-index:10}.toast.show{opacity:1}
+@media(max-width:800px){.wall{grid-template-columns:repeat(2,1fr)}main{padding-top:48px}}
+@media(max-width:570px){header{padding:19px}.nav{font-size:8px}main{padding:42px 17px 60px}h1{letter-spacing:-2px}.how{gap:4px}.how b{font-size:14px}.how span{font-size:10px}.section-head{align-items:flex-start;flex-direction:column}.controls{width:100%}.controls input{flex:1;max-width:none}.wall{grid-template-columns:1fr}.post{min-height:220px}}
+</style>
+</head>
+<body><div class="grain"></div>
+<header><div class="brand">nobody<span>knows</span>.</div><div class="nav">say it · share it · hear someone back</div></header>
+<main>
+<section class="hero">
+<div class="eyebrow">THE ANONYMOUS CORNER OF THE INTERNET</div>
+<h1>Some things<br>are easier <em>shared.</em></h1>
+<p class="intro">Leave a thought. Attach the song that says it better than you can. And if someone wants to reply, they can. No pressure, no profiles — just people finding each other for a moment.</p>
+<div class="actions"><button class="primary" id="openPost">Leave something here ↗</button><button class="secondary" id="random">Find a stranger's post</button></div>
+</section>
+<section class="how">
+<div><b>01 · Say it</b><span>Post a thought anonymously.</span></div>
+<div><b>02 · Add a song</b><span>Share the track that feels like it.</span></div>
+<div><b>03 · Connect, if you want</b><span>Leave a kind reply. Or just read.</span></div>
+</section>
+<section>
+<div class="section-head"><div><h2>The wall.</h2><div class="sub">A thought, a song, a stranger. That's enough.</div></div><div class="controls"><input id="search" placeholder="Search posts…" aria-label="Search posts"><select id="sort"><option value="new">Newest</option><option value="replies">Most replied</option></select></div></div>
+<div class="tabs"><button class="tab active" data-filter="all">Everything</button><button class="tab" data-filter="songs">With music ♫</button><button class="tab" data-filter="replies">Open to replies</button></div>
+<div class="wall" id="wall" aria-live="polite"></div>
+</section>
+<div class="note">Replies are optional. A post can be shared without inviting conversation. Be kind, don't share identifying details, and only post music links you have permission to share.</div>
+</main>
+<footer>NO NAMES. NO PRESSURE. JUST A LITTLE HUMAN CONNECTION. · NOBODY KNOWS.</footer>
+
+<dialog id="postDialog"><form class="modal" id="postForm">
+<div class="modalhead"><span class="eyebrow">LEAVE A LITTLE PIECE OF YOU</span><button type="button" class="close" data-close="postDialog">×</button></div>
+<h3>What's on your mind?</h3><p>Share a confession, a thought, a memory or something you can't quite explain. Don't include real names or private details.</p>
+<label for="postText">Your words</label><textarea id="postText" maxlength="280" placeholder="Nobody knows that I…" required></textarea><div class="counter"><span>280 characters max</span><span id="postCount">0 / 280</span></div>
+<label for="songUrl">A song to go with it <span style="text-transform:none;letter-spacing:0">(optional)</span></label><input class="field" id="songUrl" type="url" placeholder="Spotify, YouTube or SoundCloud link"><p class="hint">Paste a link to the song — we won't upload or host the music.</p>
+<label class="checkrow"><input type="checkbox" id="allowReplies" checked><span>I'm open to anonymous replies to this post. You can leave this unticked if you'd rather just share.</span></label>
+<button class="primary" type="submit">Put it on the wall ↗</button>
+</form></dialog>
+
+<dialog id="replyDialog"><form class="modal" id="replyForm">
+<div class="modalhead"><span class="eyebrow">A NOTE FROM A STRANGER</span><button type="button" class="close" data-close="replyDialog">×</button></div>
+<h3>Leave a reply.</h3><p>Keep it kind. Replies are anonymous and attached to the original post.</p><div id="replyContext" style="font:italic 16px 'Playfair Display',serif;padding:12px;background:#f1ebe1;margin:12px 0"></div>
+<textarea id="replyText" maxlength="180" placeholder="I don't know you, but…" required></textarea><div class="counter"><span>180 characters max</span><span id="replyCount">0 / 180</span></div>
+<button class="primary" type="submit">Send a little kindness ↗</button>
+</form></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const demo=[
+{id:"d1",text:"I miss the version of me that didn't overthink every little thing.",song:"https://open.spotify.com/track/3AJwUDP919kvQ9QcozQPxg",songTitle:"A song for the late nights",open:true,time:"A little while ago",created:Date.now()-400000,reactions:{"🫂":18,"🤍":12},replies:[{text:"I hope you meet that version of yourself again, in a kinder way."}]},
+{id:"d2",text:"Sometimes I get good news and still have nobody I want to call first.",song:"",songTitle:"",open:true,time:"Earlier today",created:Date.now()-200000,reactions:{"🫂":24,"🤍":9},replies:[]},
+{id:"d3",text:"This song feels like driving home when the city is asleep.",song:"https://www.youtube.com/watch?v=4NRXx6U8ABQ",songTitle:"A track for the night drive",open:false,time:"Yesterday",created:Date.now()-90000,reactions:{"🫂":9,"🤍":17},replies:[]},
+{id:"d4",text:"I hope the people I've lost would still recognize me.",song:"",songTitle:"",open:true,time:"Yesterday",created:Date.now()-80000,reactions:{"🫂":31,"🤍":14},replies:[{text:"I think they would be proud of how far you've come."},{text:"Sending you a hug, stranger."}]},
+{id:"d5",text:"I act like I don't care because caring has embarrassed me before.",song:"",songTitle:"",open:false,time:"2 days ago",created:Date.now()-70000,reactions:{"🫂":15,"🤍":17},replies:[]},
+{id:"d6",text:"If you are reading this, I hope something unexpectedly good happens to you today.",song:"https://open.spotify.com/track/1mea3bSkSG3p68wU0cT5Qb",songTitle:"A little bit of hope",open:true,time:"2 days ago",created:Date.now()-60000,reactions:{"🫂":28,"🤍":11},replies:[]}
+];
+const KEY="nobody-knows-social-prototype";let posts=load();
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));return Array.isArray(x)?x:demo.map(p=>({...p,reactions:{...p.reactions},replies:[...p.replies]}))}catch{return demo.map(p=>({...p,reactions:{...p.reactions},replies:[...p.replies]}))}}
+function save(){localStorage.setItem(KEY,JSON.stringify(posts))}
+let filter="all",replyTarget=null;const wall=document.getElementById("wall");
+function safeUrl(s){try{const u=new URL(s);return ["https:","http:"].includes(u.protocol)&&["open.spotify.com","spotify.link","www.youtube.com","youtube.com","youtu.be","soundcloud.com","on.soundcloud.com"].some(d=>u.hostname===d||u.hostname.endsWith("."+d))?u.href:""}catch{return""}}
+function render(){
+ let list=posts.filter(p=>(filter!=="songs"||p.song)&&(filter!=="replies"||p.open)&&p.text.toLowerCase().includes(document.getElementById("search").value.toLowerCase()));
+ list.sort((a,b)=>document.getElementById("sort").value==="replies"?(b.replies||[]).length-(a.replies||[]).length:(b.created||0)-(a.created||0));wall.innerHTML="";
+ if(!list.length){wall.innerHTML='<div class="empty">No posts found. Maybe leave the first one?</div>';return}
+ list.forEach((p,i)=>{
+  const card=document.createElement("article");card.className="post";card.style.animationDelay=(i*.04)+"s";
+  const top=document.createElement("div");top.className="posttop";top.innerHTML="<span>ANONYMOUS</span><span></span>";top.lastChild.textContent=p.time||"Just now";
+  const txt=document.createElement("p");txt.className="posttext";txt.textContent=p.text;
+  const body=document.createElement("div");body.append(top,txt);
+  const url=safeUrl(p.song||"");if(url){const song=document.createElement("div");song.className="song";const disc=document.createElement("div");disc.className="disc";disc.textContent="♫";const meta=document.createElement("div");meta.innerHTML="<b></b><small>SHARED A SONG</small>";meta.querySelector("b").textContent=p.songTitle||"A song for this feeling";const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent="LISTEN ↗";song.append(disc,meta,a);body.append(song)}
+  const foot=document.createElement("div");foot.className="postfoot";const reacts=document.createElement("div");reacts.className="reactions";
+  [["🫂","I feel you"],["🤍","Sending love"]].forEach(([emoji,label])=>{const b=document.createElement("button");b.className="react";b.title=label;b.textContent=emoji+" "+((p.reactions||{})[emoji]||0);b.onclick=()=>{p.reactions=p.reactions||{};p.reactions[emoji]=(p.reactions[emoji]||0)+1;save();render()};reacts.append(b)});
+  const actions=document.createElement("div");actions.style.display="flex";actions.style.gap="6px";if(p.open){const r=document.createElement("button");r.className="replybtn";r.textContent="Reply ("+(p.replies||[]).length+")";r.onclick=()=>openReply(p.id);actions.append(r)}else{const closed=document.createElement("span");closed.className="small";closed.textContent="NOT OPEN TO REPLIES";actions.append(closed)}
+  foot.append(reacts,actions);card.append(body,foot);
+  if((p.replies||[]).length){const replies=document.createElement("div");replies.className="replies";p.replies.slice(-2).forEach(reply=>{const el=document.createElement("div");el.className="reply";const strong=document.createElement("strong");strong.textContent="ANONYMOUS REPLY";el.append(strong,document.createTextNode(reply.text));replies.append(el)});if(p.replies.length>2){const more=document.createElement("div");more.className="small";more.textContent="+"+(p.replies.length-2)+" more replies";replies.append(more)}card.append(replies)}
+  wall.append(card);
+ });
+}
+const postDialog=document.getElementById("postDialog"),replyDialog=document.getElementById("replyDialog");
+document.getElementById("openPost").onclick=()=>postDialog.showModal();
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>document.getElementById(b.dataset.close).close());
+document.getElementById("postText").oninput=e=>document.getElementById("postCount").textContent=e.target.value.length+" / 280";
+document.getElementById("replyText").oninput=e=>document.getElementById("replyCount").textContent=e.target.value.length+" / 180";
+document.getElementById("postForm").onsubmit=e=>{
+ e.preventDefault();const text=document.getElementById("postText").value.trim(),raw=document.getElementById("songUrl").value.trim(),song=raw?safeUrl(raw):"";
+ if(!text)return;if(raw&&!song){toast("Please use a Spotify, YouTube or SoundCloud link.");return}
+ posts.unshift({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),text,song,songTitle:song?"A song for this feeling":"",open:document.getElementById("allowReplies").checked,time:"Just now",created:Date.now(),reactions:{},replies:[]});
+ save();e.target.reset();document.getElementById("postCount").textContent="0 / 280";postDialog.close();filter="all";document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t.dataset.filter==="all"));document.getElementById("search").value="";render();toast("Your post is on this device's wall.");
+};
+function openReply(id){replyTarget=id;const p=posts.find(x=>x.id===id);if(!p||!p.open)return;document.getElementById("replyContext").textContent="“"+p.text+"”";document.getElementById("replyText").value="";document.getElementById("replyCount").textContent="0 / 180";replyDialog.showModal()}
+document.getElementById("replyForm").onsubmit=e=>{e.preventDefault();const p=posts.find(x=>x.id===replyTarget),text=document.getElementById("replyText").value.trim();if(!p||!p.open||!text)return;p.replies=p.replies||[];p.replies.push({text});save();replyDialog.close();render();toast("Your reply has been added on this device.")};
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{filter=t.dataset.filter;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===t));render()});
+document.getElementById("search").oninput=render;document.getElementById("sort").onchange=render;
+document.getElementById("random").onclick=()=>{const cards=[...wall.children];if(cards.length){const c=cards[Math.floor(Math.random()*cards.length)];c.scrollIntoView({behavior:"smooth",block:"center"});c.animate([{outline:"2px solid #763d48"},{outline:"2px solid transparent"}],{duration:1100})}};
+let toastTimer;function toast(s){const t=document.getElementById("toast");t.textContent=s;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2400)}
+render();
+</script>
+</body></html>
